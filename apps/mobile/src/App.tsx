@@ -139,8 +139,11 @@ export const App: React.FC = () => {
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-[#090d16] text-slate-100">
-      {/* Top Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090d16]/95 px-4 pb-3 pt-4 backdrop-blur">
+      {/* Top Header (Edge-to-Edge Safe Area aware for Android 15+ & iOS notch) */}
+      <header
+        className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090d16]/95 px-4 pb-3 backdrop-blur"
+        style={{ paddingTop: 'calc(0.875rem + var(--inkdrop-safe-top))' }}
+      >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
@@ -204,7 +207,10 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 px-4 pb-24 pt-4">
+      <main
+        className="flex-1 px-4 pt-4"
+        style={{ paddingBottom: 'calc(6.5rem + var(--inkdrop-safe-bottom))' }}
+      >
         {toast && (
           <div className="mb-3 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-medium text-emerald-200">
             {toast}
@@ -253,10 +259,11 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Bottom Thumb-Zone Navigation */}
+      {/* Bottom Thumb-Zone Navigation (Safe Area aware for Android 3-button & Gesture Nav) */}
       <nav
         aria-label="Điều hướng chính"
-        className="fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 border-t border-slate-800/90 bg-[#0b101d]/95 px-2 py-2 backdrop-blur"
+        className="fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 border-t border-slate-800/90 bg-[#0b101d]/95 px-2 pt-2 backdrop-blur"
+        style={{ paddingBottom: 'calc(0.5rem + var(--inkdrop-safe-bottom))' }}
       >
         <div className="grid grid-cols-3 gap-1">
           <button

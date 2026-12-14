@@ -121,7 +121,10 @@ export const DropSheet: React.FC<DropSheetProps> = ({
       aria-modal="true"
       aria-label={`Chụp ghi chú cho ${stream.name}`}
     >
-      <div className="w-full max-w-md rounded-t-3xl border-t border-slate-800 bg-[#0d1322] px-5 pb-6 pt-4 shadow-2xl">
+      <div
+        className="w-full max-w-md rounded-t-3xl border-t border-slate-800 bg-[#0d1322] px-5 pt-4 shadow-2xl"
+        style={{ paddingBottom: 'calc(1.5rem + var(--inkdrop-safe-bottom))' }}
+      >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-700" />
 
         <div className="flex items-center justify-between">
