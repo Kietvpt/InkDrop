@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --ink-primary: #121826;
+  --ink-secondary: #526077;
+  --accent-cobalt: #1d4ed8;
+  --status-emerald: #0f766e;
+  --border-hairline: #e2e8f0;
+}
+
+.qr-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

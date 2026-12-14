@@ -1,0 +1,35 @@
+{
+  "name": "inkdrop-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "InkDrop — Zero-VPS Pure P2P Handwritten Notes to PC Folder Streams, OCR & AI Agent Trigger",
+  "workspaces": [
+    "packages/*",
+    "apps/pc-node",
+    "apps/pc-node/web-gui",
+    "apps/mobile",
+    "apps/signaling-worker"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b",
+    "build:gui": "npm --workspace=@inkdrop/pc-web-gui run build",
+    "build:mobile": "npm --workspace=@inkdrop/mobile run build",
+    "build:exe": "npm run build:gui && npm --prefix apps/pc-desktop run build:exe",
+    "build": "tsc -b && npm run build:gui && npm run build:mobile",
+    "dev:pc": "npm --workspace=@inkdrop/pc-node run dev",
+    "dev:mobile": "npm --workspace=@inkdrop/mobile run dev",
+    "dev:signal": "npm --workspace=@inkdrop/signaling-worker run dev"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

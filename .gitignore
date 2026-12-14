@@ -1,0 +1,32 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+build/
+coverage/
+release/
+artifacts/
+*.tsbuildinfo
+
+# Desktop & Mobile Generated Artifacts
+apps/pc-desktop/bundled/
+apps/pc-desktop/build/
+apps/mobile/android/
+
+# Local Environment & Runtime Data
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+.inkdrop-data/
+.tmp-*
+
+# Internal Agent / Tooling / Private Planning Folders (Excluded from Open-Source Repo)
+.aevum/
+.agents/
+.antigravitycli/
+.anti*/
+.gemini/
+docs/
+graphify-out/
